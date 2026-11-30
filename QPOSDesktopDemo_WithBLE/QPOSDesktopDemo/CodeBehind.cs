@@ -2105,9 +2105,28 @@ namespace QPOSDesktopDemo
                 }, DispatcherPriority.Normal);
             }
 
-            public void onGetKeyCheckValue(Dictionary<string, string> posInfoData)
+            async public void onGetKeyCheckValue(Dictionary<string, string> posInfoData)
             {
-                throw new NotImplementedException();
+                String content = "";
+                foreach (var kvp in posInfoData)
+                {
+                    Debug.WriteLine($"{kvp.Key} = {kvp.Value}");
+                    content += kvp.Key + " : " + kvp.Value + "\r\n";
+                }
+
+                await this.txtDisplay.Dispatcher.InvokeAsync(() =>
+                {
+                    this.txtDisplay.Text = content;
+                }, DispatcherPriority.Normal);
+            }
+
+            async public void onReturnUpdateKeyByTR_31Result(bool isSuccess)
+            {
+                String content = (isSuccess ? "SUCCESS" : "FAIL");
+                await this.txtDisplay.Dispatcher.InvokeAsync(() =>
+                {
+                    this.txtDisplay.Text = content;
+                }, DispatcherPriority.Normal);
             }
         }
 

@@ -39,9 +39,9 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\QPOSDesktopLib\compiledLibs\Debug\CryptoGraphy.dll</HintPath>
     </Reference>
-    <Reference Include="QPOSDesktopLib, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="QPOSDesktopLib, Version=1.0.0.2, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\QPOSDesktopLib\compiledLibs\Debug\QPOSDesktopLib.dll</HintPath>
+      <HintPath>bin\Release\QPOSDesktopLib.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />

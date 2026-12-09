@@ -41,7 +41,7 @@
     </Reference>
     <Reference Include="QPOSDesktopLib, Version=1.0.0.2, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Release\QPOSDesktopLib.dll</HintPath>
+      <HintPath>bin\Debug\QPOSDesktopLib.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />

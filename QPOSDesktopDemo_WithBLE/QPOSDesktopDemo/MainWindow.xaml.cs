@@ -172,57 +172,38 @@ namespace QPOSDesktopDemo
                 }
             }
         }
-        private void UpdateEmv_from_xml()
+        private void updateEmvConfig_Click()
         {
-            string sStuName = string.Empty;
-            string emv_app_str = "";
-            string emv_capk_str = "";
-            bool app_start = false;
-            bool capk_start = false;
-            string Filename = "emv_profile_tlv.xml";
-            FileStream fs = new FileStream(Filename, FileMode.Open);
-            //// "GB2312"用于显示中文字符，写其他的，中文会显示乱码
-            StreamReader reader = new StreamReader(fs, UnicodeEncoding.GetEncoding("GB2312"));
-            while ((sStuName = reader.ReadLine()) != null)
+            // the file sits next to the executable, so a relative path also works
+            string filePath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "emv_profile_tlv.xml");
+            if (!File.Exists(filePath))
             {
-                //更新APP
-                if (app_start)
-                {
-                    emv_app_str += QPOSDesktopLib.Emv.format_tlv_value(sStuName);
-
-                }
-                else if (capk_start)
-                {
-                    emv_capk_str += QPOSDesktopLib.Emv.format_tlv_value(sStuName);
-                }
-                if (sStuName.Contains("<app>"))
-                {
-                    app_start = true;
-                    Tip.d("app start-----------------\r\n");
-                }
-                else if (sStuName.Contains("</app>"))
-                {
-                    app_start = false;
-                    //pos.updateEmv_AppConfig(emv_app_str);
-                    emv_app_str += ",";
-                }
-                if (sStuName.Contains("<capk>"))
-                {
-                    capk_start = true;
-                    app_start = false;
-                    Tip.d("capk start-----------------\r\n");
-                }
-                else if (sStuName.Contains("</capk>"))
-                {
-                    capk_start = false;
-                    emv_capk_str += ",";
-                }
-
+                textResult.Text = filePath + " not found";
+                return;
             }
-            fs.Close();
-            pos.CustomUpdateEmvConfig(emv_app_str, emv_capk_str);
 
+            string xmlContent;
+            try
+            {
+                // the EMV configuration file is UTF-8 without BOM
+                xmlContent = File.ReadAllText(filePath, Encoding.UTF8);
+            }
+            catch (Exception ex)
+            {
+                textResult.Text = "read " + filePath + " failed: " + ex.Message;
+                return;
+            }
+
+            if (xmlContent.Length == 0)
+            {
+                textResult.Text = "the EMV configuration file is empty";
+                return;
+            }
+
+            textResult.Text = "sending EMV configuration, please wait...";
+            pos.updateEMVConfigByXml(xmlContent);
         }
+
         private void UpdateEmv_from_bin()
         {
             string emvAppCfg = "";

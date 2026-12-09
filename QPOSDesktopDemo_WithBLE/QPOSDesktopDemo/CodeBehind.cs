@@ -1705,7 +1705,7 @@ namespace QPOSDesktopDemo
             {
                 await this.txtDisplay.Dispatcher.InvokeAsync(() =>
                 {
-                    this.txtDisplay.Text = result;
+                    this.txtDisplay.Text = isSuccess ? "Success" : "Fail";
                 }, DispatcherPriority.Normal);
 
                 return;
@@ -2123,6 +2123,21 @@ namespace QPOSDesktopDemo
             async public void onReturnUpdateKeyByTR_31Result(bool isSuccess)
             {
                 String content = (isSuccess ? "SUCCESS" : "FAIL");
+                await this.txtDisplay.Dispatcher.InvokeAsync(() =>
+                {
+                    this.txtDisplay.Text = content;
+                }, DispatcherPriority.Normal);
+            }
+
+            async public void onRequestGenerateTransportKey(Dictionary<string, string> result)
+            {
+                String content = "";
+                foreach (var kvp in result)
+                {
+                    Debug.WriteLine($"{kvp.Key} = {kvp.Value}");
+                    content += kvp.Key + " : " + kvp.Value + "\r\n";
+                }
+
                 await this.txtDisplay.Dispatcher.InvokeAsync(() =>
                 {
                     this.txtDisplay.Text = content;

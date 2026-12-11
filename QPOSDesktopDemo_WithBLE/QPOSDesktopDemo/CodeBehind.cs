@@ -1498,7 +1498,7 @@ namespace QPOSDesktopDemo
                 }
                 else if (transactionResult == QPOSService.TransactionResult.TERMINATED)
                 {
-                    message = ("transaction_terminated");
+                    message = "transaction_terminated";
                 }
                 else if (transactionResult == QPOSService.TransactionResult.DECLINED)
                 {
@@ -1563,6 +1563,10 @@ namespace QPOSDesktopDemo
                 else if (transactionResult == QPOSService.TransactionResult.EMV_CARD_BLOCKED)
                 {
                     message = ("Emv Card blocked");
+                }
+                else if (transactionResult == QPOSService.TransactionResult.NFC_TERMINATED)
+                {
+                    message = ("NFC TERMINATED");
                 }
 
                 amount = "";
